@@ -226,7 +226,43 @@ def rule(script, fn):
 
 
 EXTRA = {
-    "OStimSubthread": ["Int ThreadID = -1"],
+    "OStimSubthread": """Int ThreadID = -1
+Actor Lead
+
+; SexLab can refuse the scene after OThreadBuilder.Start returned an id, and that id is then reused, so the start is
+; reported once the scene really runs with our actor in it.
+Event OnSubStart(String EventName, String StrArg, Float NumArg, Form Sender)
+	If NumArg as Int != ThreadID
+		Return
+	EndIf
+	UnregisterForModEvent("ostim_thread_start")
+	If OThread.GetActors(ThreadID).Find(Lead) < 0
+		Release()
+		Return
+	EndIf
+	SendModEvent("ostim_subthread_start", "", id)
+EndEvent
+
+Event OnSubOrgasm(String EventName, String SceneID, Float NumArg, Form OrgasmedActor)
+	If NumArg as Int == ThreadID && OrgasmedActor
+		OrgasmedActor.SendModEvent("ostim_subthread_orgasm", SceneID, id)
+	EndIf
+EndEvent
+
+Event OnSubEnd(String EventName, String StrArg, Float NumArg, Form Sender)
+	If NumArg as Int == ThreadID
+		Release()
+		SendModEvent("ostim_subthread_end", "", id)
+	EndIf
+EndEvent
+
+Function Release()
+	ThreadID = -1
+	Lead = None
+	UnregisterForModEvent("ostim_thread_start")
+	UnregisterForModEvent("ostim_actor_orgasm")
+	UnregisterForModEvent("ostim_thread_end")
+EndFunction""".split("\n"),
 }
 
 _SCENE = "OThread.GetScene(0)"
@@ -365,7 +401,7 @@ _SUB = {
     "Orgasm": "\tOActor.Climax(Act)",
     "EndAnimation": "\tOThread.Stop(ThreadID)",
     "WarpToAnimation": "\tOThread.WarpTo(ThreadID, Animation)",
-    "StartSubthreadScene": "\tIf IsInUse()\n\t\tReturn False\n\tEndIf\n\tInt builder = OThreadBuilder.Create(OActorUtil.ToArray(dom, sub, zThirdActor))\n\tIf isAggressive && aggressingActor\n\t\tOThreadBuilder.SetDominantActors(builder, OActorUtil.ToArray(aggressingActor))\n\tEndIf\n\tIf furnitureObj\n\t\tOThreadBuilder.SetFurniture(builder, furnitureObj)\n\tEndIf\n\tIf startingAnimation != \"\"\n\t\tOThreadBuilder.SetStartingAnimation(builder, startingAnimation)\n\tEndIf\n\tThreadID = OThreadBuilder.Start(builder)\n\tReturn ThreadID >= 0",
+    "StartSubthreadScene": "\tIf IsInUse()\n\t\tReturn False\n\tEndIf\n\tInt builder = OThreadBuilder.Create(OActorUtil.ToArray(dom, sub, zThirdActor))\n\tIf isAggressive && aggressingActor\n\t\tOThreadBuilder.SetDominantActors(builder, OActorUtil.ToArray(aggressingActor))\n\tEndIf\n\tIf furnitureObj\n\t\tOThreadBuilder.SetFurniture(builder, furnitureObj)\n\tEndIf\n\tIf startingAnimation != \"\"\n\t\tOThreadBuilder.SetStartingAnimation(builder, startingAnimation)\n\tEndIf\n\tLead = dom\n\tRegisterForModEvent(\"ostim_thread_start\", \"OnSubStart\")\n\tRegisterForModEvent(\"ostim_actor_orgasm\", \"OnSubOrgasm\")\n\tRegisterForModEvent(\"ostim_thread_end\", \"OnSubEnd\")\n\tThreadID = OThreadBuilder.Start(builder)\n\tIf ThreadID < 0\n\t\tRelease()\n\t\tReturn False\n\tEndIf\n\tReturn True",
 }
 _SUB_INERT = {"StartAI", "AdjustAnimationSpeed", "IncreaseAnimationSpeed", "DecreaseAnimationSpeed", "SetCurrentAnimationSpeed",
               "runOsexCommand", "AutoIncreaseSpeed"}
