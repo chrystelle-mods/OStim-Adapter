@@ -1,0 +1,2 @@
+Scriptname sslActorCumEffect extends ActiveMagicEffect
+

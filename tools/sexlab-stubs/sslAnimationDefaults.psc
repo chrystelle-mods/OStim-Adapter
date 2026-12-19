@@ -1,0 +1,2 @@
+Scriptname sslAnimationDefaults extends sslAnimationFactory
+

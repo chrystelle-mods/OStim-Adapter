@@ -1,0 +1,2 @@
+Scriptname sslCreatureAnimationDefaults extends sslAnimationFactory
+

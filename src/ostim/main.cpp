@@ -162,7 +162,7 @@ SKSE_PLUGIN_LOAD(const SKSE::LoadInterface* a_skse)
 {
     InitLogger();
     SKSE::Init(a_skse, false);
-    logger::info("OStim (Framework Unifier adapter over SexLab) loaded");
+    logger::info("OStim (OStim Adapter over SexLab) loaded");
 
     auto* messaging = SKSE::GetMessagingInterface();
     messaging->RegisterListener(OnMessage);

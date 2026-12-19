@@ -6,7 +6,7 @@ namespace Reverse
 {
     namespace
     {
-        constexpr auto kPath = "Data\\SKSE\\Plugins\\FrameworkUnifier\\translation.json";
+        constexpr auto kPath = "Data\\SKSE\\Plugins\\OStimAdapter\\translation.json";
 
         std::unordered_map<std::string, std::vector<std::string>> sceneTags;
         std::unordered_map<std::string, DerivedAction> actions;

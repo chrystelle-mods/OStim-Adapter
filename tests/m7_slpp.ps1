@@ -96,7 +96,7 @@ if (-not $cell -or $cell.editorId -ne "WhiterunBanneredMare") {
 }
 $player = "0x14"
 $exists = Invoke-Tool "papyrus" @{ action = "describe"; script = "FUOStimScenarios" }
-if (-not $exists -or -not $exists.globalFunctions) { Write-Log "RESULT FUOStimScenarios not loaded - enable the Framework Unifier - Tests mod"; exit 1 }
+if (-not $exists -or -not $exists.globalFunctions) { Write-Log "RESULT FUOStimScenarios not loaded - enable the adapter tests mod"; exit 1 }
 
 $male = (Invoke-Papyrus "SexLabFramework" "FindAvailableActor" @(@{ form = $player }, 5000.5, 0) "SexLabQuestFramework" -Neutral).formId
 if (-not $male) { Write-Log "RESULT no male NPC nearby"; exit 1 }

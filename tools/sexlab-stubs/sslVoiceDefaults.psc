@@ -1,0 +1,2 @@
+Scriptname sslVoiceDefaults extends sslVoiceFactory
+

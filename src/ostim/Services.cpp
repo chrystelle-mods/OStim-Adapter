@@ -61,7 +61,7 @@ namespace Services
             }
         };
 
-        constexpr auto kSettingsPath = "Data\\SKSE\\Plugins\\FrameworkUnifier\\OStimSettings.json";
+        constexpr auto kSettingsPath = "Data\\SKSE\\Plugins\\OStimAdapter\\OStimSettings.json";
 
         class SettingInterfaceImpl : public OStim::SettingInterface
         {

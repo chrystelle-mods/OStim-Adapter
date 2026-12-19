@@ -1,0 +1,624 @@
+[
+ {
+  "record_type": "Quest",
+  "editorid": "OSexIntegrationMainQuest",
+  "ops": [
+   {
+    "field_path": "Flags",
+    "value": "273"
+   },
+   {
+    "field_path": "VirtualMachineAdapter",
+    "compose": {
+     "type": "QuestAdapter",
+     "sets": [
+      {
+       "path": "Scripts",
+       "verb": "Add",
+       "compose": {
+        "type": "ScriptEntry",
+        "fields": {
+         "Name": "OSexIntegrationMain"
+        }
+       }
+      },
+      {
+       "path": "Scripts",
+       "verb": "Add",
+       "compose": {
+        "type": "ScriptEntry",
+        "fields": {
+         "Name": "FUOStimBridge"
+        }
+       }
+      }
+     ]
+    }
+   }
+  ]
+ },
+ {
+  "record_type": "Quest",
+  "editorid": "OStimSubthreads",
+  "ops": [
+   {
+    "field_path": "Flags",
+    "value": "273"
+   },
+   {
+    "field_path": "Aliases",
+    "op": "Add",
+    "composes": [
+     {
+      "type": "QuestAlias",
+      "fields": {
+       "ID": "0",
+       "Name": "Subthread0",
+       "Flags": "Optional"
+      }
+     },
+     {
+      "type": "QuestAlias",
+      "fields": {
+       "ID": "1",
+       "Name": "Subthread1",
+       "Flags": "Optional"
+      }
+     },
+     {
+      "type": "QuestAlias",
+      "fields": {
+       "ID": "2",
+       "Name": "Subthread2",
+       "Flags": "Optional"
+      }
+     },
+     {
+      "type": "QuestAlias",
+      "fields": {
+       "ID": "3",
+       "Name": "Subthread3",
+       "Flags": "Optional"
+      }
+     },
+     {
+      "type": "QuestAlias",
+      "fields": {
+       "ID": "4",
+       "Name": "Subthread4",
+       "Flags": "Optional"
+      }
+     },
+     {
+      "type": "QuestAlias",
+      "fields": {
+       "ID": "5",
+       "Name": "Subthread5",
+       "Flags": "Optional"
+      }
+     },
+     {
+      "type": "QuestAlias",
+      "fields": {
+       "ID": "6",
+       "Name": "Subthread6",
+       "Flags": "Optional"
+      }
+     },
+     {
+      "type": "QuestAlias",
+      "fields": {
+       "ID": "7",
+       "Name": "Subthread7",
+       "Flags": "Optional"
+      }
+     },
+     {
+      "type": "QuestAlias",
+      "fields": {
+       "ID": "8",
+       "Name": "Subthread8",
+       "Flags": "Optional"
+      }
+     },
+     {
+      "type": "QuestAlias",
+      "fields": {
+       "ID": "9",
+       "Name": "Subthread9",
+       "Flags": "Optional"
+      }
+     }
+    ]
+   },
+   {
+    "field_path": "VirtualMachineAdapter",
+    "compose": {
+     "type": "QuestAdapter",
+     "sets": [
+      {
+       "path": "Aliases",
+       "verb": "Add",
+       "compose": {
+        "type": "QuestFragmentAlias",
+        "sets": [
+         {
+          "path": "Property",
+          "compose": {
+           "type": "ScriptObjectProperty",
+           "fields": {
+            "Name": "",
+            "Alias": "0"
+           },
+           "sets": [
+            {
+             "path": "Object",
+             "value": "@OStimSubthreads"
+            }
+           ]
+          }
+         },
+         {
+          "path": "Scripts",
+          "verb": "Add",
+          "compose": {
+           "type": "ScriptEntry",
+           "fields": {
+            "Name": "OStimSubthread"
+           },
+           "sets": [
+            {
+             "path": "Properties",
+             "verb": "Add",
+             "compose": {
+              "type": "ScriptIntProperty",
+              "fields": {
+               "Name": "id",
+               "Data": "0"
+              }
+             }
+            }
+           ]
+          }
+         }
+        ]
+       }
+      },
+      {
+       "path": "Aliases",
+       "verb": "Add",
+       "compose": {
+        "type": "QuestFragmentAlias",
+        "sets": [
+         {
+          "path": "Property",
+          "compose": {
+           "type": "ScriptObjectProperty",
+           "fields": {
+            "Name": "",
+            "Alias": "1"
+           },
+           "sets": [
+            {
+             "path": "Object",
+             "value": "@OStimSubthreads"
+            }
+           ]
+          }
+         },
+         {
+          "path": "Scripts",
+          "verb": "Add",
+          "compose": {
+           "type": "ScriptEntry",
+           "fields": {
+            "Name": "OStimSubthread"
+           },
+           "sets": [
+            {
+             "path": "Properties",
+             "verb": "Add",
+             "compose": {
+              "type": "ScriptIntProperty",
+              "fields": {
+               "Name": "id",
+               "Data": "1"
+              }
+             }
+            }
+           ]
+          }
+         }
+        ]
+       }
+      },
+      {
+       "path": "Aliases",
+       "verb": "Add",
+       "compose": {
+        "type": "QuestFragmentAlias",
+        "sets": [
+         {
+          "path": "Property",
+          "compose": {
+           "type": "ScriptObjectProperty",
+           "fields": {
+            "Name": "",
+            "Alias": "2"
+           },
+           "sets": [
+            {
+             "path": "Object",
+             "value": "@OStimSubthreads"
+            }
+           ]
+          }
+         },
+         {
+          "path": "Scripts",
+          "verb": "Add",
+          "compose": {
+           "type": "ScriptEntry",
+           "fields": {
+            "Name": "OStimSubthread"
+           },
+           "sets": [
+            {
+             "path": "Properties",
+             "verb": "Add",
+             "compose": {
+              "type": "ScriptIntProperty",
+              "fields": {
+               "Name": "id",
+               "Data": "2"
+              }
+             }
+            }
+           ]
+          }
+         }
+        ]
+       }
+      },
+      {
+       "path": "Aliases",
+       "verb": "Add",
+       "compose": {
+        "type": "QuestFragmentAlias",
+        "sets": [
+         {
+          "path": "Property",
+          "compose": {
+           "type": "ScriptObjectProperty",
+           "fields": {
+            "Name": "",
+            "Alias": "3"
+           },
+           "sets": [
+            {
+             "path": "Object",
+             "value": "@OStimSubthreads"
+            }
+           ]
+          }
+         },
+         {
+          "path": "Scripts",
+          "verb": "Add",
+          "compose": {
+           "type": "ScriptEntry",
+           "fields": {
+            "Name": "OStimSubthread"
+           },
+           "sets": [
+            {
+             "path": "Properties",
+             "verb": "Add",
+             "compose": {
+              "type": "ScriptIntProperty",
+              "fields": {
+               "Name": "id",
+               "Data": "3"
+              }
+             }
+            }
+           ]
+          }
+         }
+        ]
+       }
+      },
+      {
+       "path": "Aliases",
+       "verb": "Add",
+       "compose": {
+        "type": "QuestFragmentAlias",
+        "sets": [
+         {
+          "path": "Property",
+          "compose": {
+           "type": "ScriptObjectProperty",
+           "fields": {
+            "Name": "",
+            "Alias": "4"
+           },
+           "sets": [
+            {
+             "path": "Object",
+             "value": "@OStimSubthreads"
+            }
+           ]
+          }
+         },
+         {
+          "path": "Scripts",
+          "verb": "Add",
+          "compose": {
+           "type": "ScriptEntry",
+           "fields": {
+            "Name": "OStimSubthread"
+           },
+           "sets": [
+            {
+             "path": "Properties",
+             "verb": "Add",
+             "compose": {
+              "type": "ScriptIntProperty",
+              "fields": {
+               "Name": "id",
+               "Data": "4"
+              }
+             }
+            }
+           ]
+          }
+         }
+        ]
+       }
+      },
+      {
+       "path": "Aliases",
+       "verb": "Add",
+       "compose": {
+        "type": "QuestFragmentAlias",
+        "sets": [
+         {
+          "path": "Property",
+          "compose": {
+           "type": "ScriptObjectProperty",
+           "fields": {
+            "Name": "",
+            "Alias": "5"
+           },
+           "sets": [
+            {
+             "path": "Object",
+             "value": "@OStimSubthreads"
+            }
+           ]
+          }
+         },
+         {
+          "path": "Scripts",
+          "verb": "Add",
+          "compose": {
+           "type": "ScriptEntry",
+           "fields": {
+            "Name": "OStimSubthread"
+           },
+           "sets": [
+            {
+             "path": "Properties",
+             "verb": "Add",
+             "compose": {
+              "type": "ScriptIntProperty",
+              "fields": {
+               "Name": "id",
+               "Data": "5"
+              }
+             }
+            }
+           ]
+          }
+         }
+        ]
+       }
+      },
+      {
+       "path": "Aliases",
+       "verb": "Add",
+       "compose": {
+        "type": "QuestFragmentAlias",
+        "sets": [
+         {
+          "path": "Property",
+          "compose": {
+           "type": "ScriptObjectProperty",
+           "fields": {
+            "Name": "",
+            "Alias": "6"
+           },
+           "sets": [
+            {
+             "path": "Object",
+             "value": "@OStimSubthreads"
+            }
+           ]
+          }
+         },
+         {
+          "path": "Scripts",
+          "verb": "Add",
+          "compose": {
+           "type": "ScriptEntry",
+           "fields": {
+            "Name": "OStimSubthread"
+           },
+           "sets": [
+            {
+             "path": "Properties",
+             "verb": "Add",
+             "compose": {
+              "type": "ScriptIntProperty",
+              "fields": {
+               "Name": "id",
+               "Data": "6"
+              }
+             }
+            }
+           ]
+          }
+         }
+        ]
+       }
+      },
+      {
+       "path": "Aliases",
+       "verb": "Add",
+       "compose": {
+        "type": "QuestFragmentAlias",
+        "sets": [
+         {
+          "path": "Property",
+          "compose": {
+           "type": "ScriptObjectProperty",
+           "fields": {
+            "Name": "",
+            "Alias": "7"
+           },
+           "sets": [
+            {
+             "path": "Object",
+             "value": "@OStimSubthreads"
+            }
+           ]
+          }
+         },
+         {
+          "path": "Scripts",
+          "verb": "Add",
+          "compose": {
+           "type": "ScriptEntry",
+           "fields": {
+            "Name": "OStimSubthread"
+           },
+           "sets": [
+            {
+             "path": "Properties",
+             "verb": "Add",
+             "compose": {
+              "type": "ScriptIntProperty",
+              "fields": {
+               "Name": "id",
+               "Data": "7"
+              }
+             }
+            }
+           ]
+          }
+         }
+        ]
+       }
+      },
+      {
+       "path": "Aliases",
+       "verb": "Add",
+       "compose": {
+        "type": "QuestFragmentAlias",
+        "sets": [
+         {
+          "path": "Property",
+          "compose": {
+           "type": "ScriptObjectProperty",
+           "fields": {
+            "Name": "",
+            "Alias": "8"
+           },
+           "sets": [
+            {
+             "path": "Object",
+             "value": "@OStimSubthreads"
+            }
+           ]
+          }
+         },
+         {
+          "path": "Scripts",
+          "verb": "Add",
+          "compose": {
+           "type": "ScriptEntry",
+           "fields": {
+            "Name": "OStimSubthread"
+           },
+           "sets": [
+            {
+             "path": "Properties",
+             "verb": "Add",
+             "compose": {
+              "type": "ScriptIntProperty",
+              "fields": {
+               "Name": "id",
+               "Data": "8"
+              }
+             }
+            }
+           ]
+          }
+         }
+        ]
+       }
+      },
+      {
+       "path": "Aliases",
+       "verb": "Add",
+       "compose": {
+        "type": "QuestFragmentAlias",
+        "sets": [
+         {
+          "path": "Property",
+          "compose": {
+           "type": "ScriptObjectProperty",
+           "fields": {
+            "Name": "",
+            "Alias": "9"
+           },
+           "sets": [
+            {
+             "path": "Object",
+             "value": "@OStimSubthreads"
+            }
+           ]
+          }
+         },
+         {
+          "path": "Scripts",
+          "verb": "Add",
+          "compose": {
+           "type": "ScriptEntry",
+           "fields": {
+            "Name": "OStimSubthread"
+           },
+           "sets": [
+            {
+             "path": "Properties",
+             "verb": "Add",
+             "compose": {
+              "type": "ScriptIntProperty",
+              "fields": {
+               "Name": "id",
+               "Data": "9"
+              }
+             }
+            }
+           ]
+          }
+         }
+        ]
+       }
+      }
+     ]
+    }
+   }
+  ]
+ }
+]
