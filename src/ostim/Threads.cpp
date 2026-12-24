@@ -1,5 +1,6 @@
 #include "ostim/Threads.h"
 
+#include "ostim/Diagnostics.h"
 #include "ostim/Library.h"
 #include "ostim/Reverse.h"
 #include "ostim/Services.h"
@@ -163,7 +164,13 @@ namespace Adapter
                     }
                     auto it = threads.find(mapped->second);
                     if (it == threads.end()) {
+                        const auto id = mapped->second;
                         slToOStim.erase(mapped);
+                        if (pending.erase(id) > 0) {
+                            requestedNodes.erase(id);
+                            FreeID(id);
+                            logger::info("OStim thread {}: SexLab ended the scene before it started", id);
+                        }
                         return;
                     }
                     thread = it->second.get();
@@ -231,6 +238,7 @@ namespace Adapter
             }
 
             if (ending) {
+                Diagnostics::Relayed("end", *thread, stopListeners.size());
                 Notify(stopListeners, static_cast<OStim::Thread*>(thread));
                 SendEnd(thread);
                 std::lock_guard guard{ lock };
@@ -250,6 +258,7 @@ namespace Adapter
             }
 
             if (isNew) {
+                Diagnostics::Relayed("start", *thread, startListeners.size());
                 Notify(startListeners, static_cast<OStim::Thread*>(thread));
                 SendStart(thread);
                 Notify(nodeListeners, static_cast<OStim::Thread*>(thread));
@@ -267,6 +276,7 @@ namespace Adapter
                     DispatchStatic("GoToScene", RE::MakeFunctionArguments(std::move(id), std::string{ requested }));
                 }
             } else if (nodeChanged) {
+                Diagnostics::Relayed("scene change", *thread, nodeListeners.size());
                 Notify(nodeListeners, static_cast<OStim::Thread*>(thread));
                 SendSceneChanged(thread);
             }
@@ -281,10 +291,12 @@ namespace Adapter
                 std::lock_guard guard{ lock };
                 auto mapped = slToOStim.find(a_tid);
                 if (mapped == slToOStim.end()) {
+                    Diagnostics::Climax(a_tid, a_actor, "DROPPED, no such thread");
                     return;
                 }
                 auto it = threads.find(mapped->second);
                 if (it == threads.end()) {
+                    Diagnostics::Climax(a_tid, a_actor, "DROPPED, thread has not started");
                     return;
                 }
                 thread = it->second.get();
@@ -295,11 +307,13 @@ namespace Adapter
                     }
                 }
                 if (!threadActor) {
+                    Diagnostics::Climax(a_tid, a_actor, "DROPPED, actor not in the thread");
                     return;
                 }
                 const auto now = std::chrono::steady_clock::now();
                 auto& last = lastClimax[a_actor->GetFormID()];
                 if (now - last < std::chrono::seconds(2)) {
+                    Diagnostics::Climax(a_tid, a_actor, "ignored, repeat within 2 seconds");
                     return;
                 }
                 last = now;
@@ -307,6 +321,7 @@ namespace Adapter
                 thread->lastClimax = a_actor;
             }
 
+            Diagnostics::Climax(a_tid, a_actor, std::format("relayed to {} plugin listener(s)", climaxListeners.size()));
             for (auto* listener : climaxListeners) {
                 listener->listen(thread, threadActor);
             }

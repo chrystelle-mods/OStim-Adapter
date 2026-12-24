@@ -610,12 +610,12 @@ BODIES["OMetadata.GetActionTypes"] = "\tReturn FUOStimBridge.SceneActionTypes(Id
 
 # SexLab P+: thread-level enjoyment and ForceOrgasm instead of the legacy alias calls.
 BODIES["OActor.Climax"] = ("\tIf !IgnoreStall && IsClimaxStalled(Act, True)\n\t\tReturn\n\tEndIf\n"
-    "\tIf FUOStimBridge.IsPlus()\n\t\tSexLabThread plus = FUOStimBridge.PlusThreadOf(Act)\n\t\tIf plus\n\t\t\tplus.ForceOrgasm(Act)\n\t\tEndIf\n\t\tReturn\n\tEndIf\n"
+    "\tIf FUOStimBridge.IsPlus()\n\t\tFUOStimBridgePlus.ForceOrgasm(Act)\n\t\tReturn\n\tEndIf\n"
     "\tsslActorAlias slot = FUOStimBridge.AliasOf(Act)\n\tIf slot\n\t\tslot.OrgasmEffect()\n\tEndIf")
-BODIES["OActor.GetExcitement"] = ("\tIf FUOStimBridge.IsPlus()\n\t\tSexLabThread plus = FUOStimBridge.PlusThreadOf(Act)\n\t\tIf plus\n\t\t\tReturn plus.GetEnjoyment(Act) as Float\n\t\tEndIf\n\t\tReturn 0.0\n\tEndIf\n"
+BODIES["OActor.GetExcitement"] = ("\tIf FUOStimBridge.IsPlus()\n\t\tReturn FUOStimBridgePlus.GetEnjoyment(Act)\n\tEndIf\n"
     "\tsslActorAlias slot = FUOStimBridge.AliasOf(Act)\n\tIf slot\n\t\tReturn slot.GetEnjoyment() as Float\n\tEndIf\n\tReturn 0.0")
-BODIES["OActor.SetExcitement"] = ("\tIf FUOStimBridge.IsPlus()\n\t\tSexLabThread plus = FUOStimBridge.PlusThreadOf(Act)\n\t\tIf plus\n\t\t\tplus.SetEnjoyment(Act, Excitement as Int)\n\t\tEndIf\n\t\tReturn\n\tEndIf\n"
+BODIES["OActor.SetExcitement"] = ("\tIf FUOStimBridge.IsPlus()\n\t\tFUOStimBridgePlus.SetEnjoyment(Act, Excitement as Int)\n\t\tReturn\n\tEndIf\n"
     "\tsslActorAlias slot = FUOStimBridge.AliasOf(Act)\n\tIf slot\n\t\tslot.AdjustEnjoyment((Excitement - slot.GetEnjoyment()) as Int)\n\tEndIf")
 BODIES["OActor.ModifyExcitement"] = ("\tIf RespectMultiplier\n\t\tExcitement *= GetExcitementMultiplier(Act)\n\tEndIf\n"
-    "\tIf FUOStimBridge.IsPlus()\n\t\tSexLabThread plus = FUOStimBridge.PlusThreadOf(Act)\n\t\tIf plus\n\t\t\tplus.AdjustEnjoyment(Act, Excitement as Int)\n\t\tEndIf\n\t\tReturn\n\tEndIf\n"
+    "\tIf FUOStimBridge.IsPlus()\n\t\tFUOStimBridgePlus.AdjustEnjoyment(Act, Excitement as Int)\n\t\tReturn\n\tEndIf\n"
     "\tsslActorAlias slot = FUOStimBridge.AliasOf(Act)\n\tIf slot\n\t\tslot.AdjustEnjoyment(Excitement as Int)\n\tEndIf")

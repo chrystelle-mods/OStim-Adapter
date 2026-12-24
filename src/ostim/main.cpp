@@ -1,4 +1,5 @@
 #include "common/Arousal.h"
+#include "ostim/Diagnostics.h"
 #include "ostim/PapyrusAPI.h"
 #include "ostim/Reverse.h"
 #include "ostim/SLPP.h"
@@ -75,6 +76,7 @@ namespace
             }
         }
         state.furniture = a_furniture;
+        Diagnostics::Received(state);
         Adapter::OnSLEvent(std::move(state));
     }
 
@@ -94,23 +96,60 @@ namespace
         a_vm->RegisterFunction("ThreadEvent", kClass, ThreadEvent);
         a_vm->RegisterFunction("Climax", kClass, Climax);
         a_vm->RegisterFunction("BindStart", kClass, BindStart);
-        a_vm->RegisterFunction("IsPlus", kClass, +[](RE::StaticFunctionTag*) { return SLPP::IsPlus(); });
+        a_vm->RegisterFunction("IsPlus", kClass, +[](RE::StaticFunctionTag*) {
+            Diagnostics::BridgeRunning();
+            return SLPP::IsPlus();
+        });
         return PapyrusAPI::Register(a_vm) && PapyrusLibrary::Register(a_vm) && PapyrusMisc::Register(a_vm);
+    }
+
+    void LogSexLabVersion()
+    {
+        auto* handler = RE::TESDataHandler::GetSingleton();
+        if (!handler || !handler->LookupLoadedModByName("SexLab.esm")) {
+            logger::error("SexLab detected: none (SexLab.esm is not loaded)");
+        } else {
+            logger::info("SexLab detected: {}", SLPP::IsPlus() ? "SexLab P+" : "classic SexLab");
+        }
     }
 
     void SetupBridge()
     {
         auto* vm = RE::BSScript::Internal::VirtualMachine::GetSingleton();
         RE::BSTSmartPointer<RE::BSScript::IStackCallbackFunctor> callback;
-        vm->DispatchStaticCall("FUOStimBridge", "Init", RE::MakeFunctionArguments(), callback);
+        const bool sent = vm->DispatchStaticCall("FUOStimBridge", "Init", RE::MakeFunctionArguments(), callback);
+        Diagnostics::BridgeDispatched(sent);
+    }
+
+    void OnAnySender(SKSE::MessagingInterface::Message* a_msg)
+    {
+        if (a_msg->type != OStim::InterfaceExchangeMessage::MESSAGE_TYPE || !a_msg->data) {
+            return;
+        }
+        const std::string_view sender = a_msg->sender ? a_msg->sender : "";
+        if (IsHiddenFrom(sender)) {
+            logger::info("not handing OStim interfaces to {}", sender);
+            return;
+        }
+        Diagnostics::InterfaceRequested(sender);
+        static_cast<OStim::InterfaceExchangeMessage*>(a_msg->data)->interfaceMap = Adapter::GetInterfaceMap();
     }
 
     void OnMessage(SKSE::MessagingInterface::Message* a_msg)
     {
         switch (a_msg->type) {
+        case SKSE::MessagingInterface::kPostLoad:
+            // On 1.5.97 the registration at load misses DLLs that load later. SKSE's loop can skip one plugin
+            // when others are already registered; the second call picks it up.
+            for (int i = 0; i < 2; ++i) {
+                SKSE::GetMessagingInterface()->RegisterListener(nullptr, OnAnySender);
+            }
+            break;
         case SKSE::MessagingInterface::kDataLoaded:
             Reverse::Load();
             SLPP::Load();
+            LogSexLabVersion();
+            Diagnostics::DataLoaded();
             break;
         case SKSE::MessagingInterface::kPreLoadGame:
             Adapter::Reset();
@@ -128,19 +167,6 @@ namespace
             break;
         }
     }
-
-    void OnAnySender(SKSE::MessagingInterface::Message* a_msg)
-    {
-        if (a_msg->type != OStim::InterfaceExchangeMessage::MESSAGE_TYPE || !a_msg->data) {
-            return;
-        }
-        const std::string_view sender = a_msg->sender ? a_msg->sender : "";
-        if (IsHiddenFrom(sender)) {
-            logger::info("not handing OStim interfaces to {}", sender);
-            return;
-        }
-        static_cast<OStim::InterfaceExchangeMessage*>(a_msg->data)->interfaceMap = Adapter::GetInterfaceMap();
-    }
 }
 
 extern "C" __declspec(dllexport) OStim::InterfaceMap* requestInterfaceMap()
@@ -150,6 +176,7 @@ extern "C" __declspec(dllexport) OStim::InterfaceMap* requestInterfaceMap()
         logger::info("not handing OStim interfaces to {}", caller);
         return nullptr;
     }
+    Diagnostics::InterfaceRequested(caller);
     return Adapter::GetInterfaceMap();
 }
 
@@ -162,7 +189,8 @@ SKSE_PLUGIN_LOAD(const SKSE::LoadInterface* a_skse)
 {
     InitLogger();
     SKSE::Init(a_skse, false);
-    logger::info("OStim (OStim Adapter over SexLab) loaded");
+    logger::info("OStim (OStim Adapter {} over SexLab) loaded", ADAPTER_VERSION);
+    Diagnostics::Startup();
 
     auto* messaging = SKSE::GetMessagingInterface();
     messaging->RegisterListener(OnMessage);

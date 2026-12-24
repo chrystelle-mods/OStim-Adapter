@@ -12,7 +12,6 @@ namespace SLPP
     {
         namespace fs = std::filesystem;
 
-        constexpr auto kRegistry = "Data\\SKSE\\SexLab\\Registry";
         constexpr auto kSources = "Data\\SKSE\\SexLab\\Registry\\Source";
 
         bool plus = false;
@@ -155,15 +154,8 @@ namespace SLPP
     void Load()
     {
         std::error_code ec;
-        plus = false;
-        if (fs::is_directory(kRegistry, ec)) {
-            for (auto& entry : fs::directory_iterator(kRegistry, ec)) {
-                if (entry.path().extension() == ".slr") {
-                    plus = true;
-                    break;
-                }
-            }
-        }
+        // Animation packs install .slr files for classic users too; only P+ has this script.
+        plus = RE::BSResourceNiBinaryStream{ "scripts\\SexLabThread.pex" }.good();
         if (!plus) {
             return;
         }

@@ -315,12 +315,23 @@ namespace Library
 
     std::string Random(const std::vector<RE::Actor*>& a_actors, const Superload& a_filter)
     {
+        // Any stage can match, and the animation starts at its first stage, which must not show anything excluded.
+        Superload excluded;
+        excluded.sceneTagBlacklist = a_filter.sceneTagBlacklist;
+        excluded.actorTagBlacklistForAny = a_filter.actorTagBlacklistForAny;
+        excluded.actorTagBlacklistForAll = a_filter.actorTagBlacklistForAll;
+        excluded.actionBlacklist = a_filter.actionBlacklist;
         std::vector<const Scene*> matches;
         {
             std::shared_lock guard{ lock };
             for (auto& scene : scenes) {
-                if (FurnitureFits(scene, a_filter.furniture) && Fits(scene, a_actors) && Passes(scene, a_filter)) {
-                    matches.push_back(&scene);
+                if (!FurnitureFits(scene, a_filter.furniture) || !Fits(scene, a_actors) || !Passes(scene, a_filter)) {
+                    continue;
+                }
+                const auto it = byID.find(Reverse::Lower(scene.registry) + "-1");
+                const auto* first = it != byID.end() ? &scenes[it->second] : &scene;
+                if (std::ranges::find(matches, first) == matches.end() && Passes(*first, excluded)) {
+                    matches.push_back(first);
                 }
             }
         }

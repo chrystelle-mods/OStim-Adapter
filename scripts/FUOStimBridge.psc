@@ -34,7 +34,7 @@ Function Push(Int Tid, String Type) Global
 		Return
 	EndIf
 	If IsPlus()
-		PushPlus(SexLab, Tid, Type)
+		FUOStimBridgePlus.Push(SexLab, Tid, Type)
 		Return
 	EndIf
 	sslThreadController thread = SexLab.GetController(Tid)
@@ -50,36 +50,6 @@ Function Push(Int Tid, String Type) Global
 	EndIf
 	Int[] noInteractions
 	ThreadEvent(Tid, Type, thread.Positions, registry, thread.Stage, "", tags, thread.Victims, thread.BedRef, noInteractions)
-EndFunction
-
-Function PushPlus(SexLabFramework SexLab, Int Tid, String Type) Global
-	SexLabThread thread = SexLab.GetThread(Tid)
-	If !thread
-		Return
-	EndIf
-	String activeScene = thread.GetActiveScene()
-	String stage = thread.GetActiveStage()
-	Actor[] positions = thread.GetPositions()
-	Int[] masks = Utility.CreateIntArray(positions.Length)
-	If thread.IsInteractionRegistered()
-		Int i = 0
-		While i < positions.Length
-			Bool[] flags = thread.GetInteractionFlags(positions[i])
-			Int mask = 0
-			Int bit = 0
-			Int value = 1
-			While bit < flags.Length && bit < 31
-				If flags[bit]
-					mask += value
-				EndIf
-				value *= 2
-				bit += 1
-			EndWhile
-			masks[i] = mask
-			i += 1
-		EndWhile
-	EndIf
-	ThreadEvent(Tid, Type, positions, activeScene, 0, stage, SexlabRegistry.GetStageTags(activeScene, stage), thread.GetSubmissives(), None, masks)
 EndFunction
 
 Event OnSLAnimationStart(String EventName, String ArgString, Float ArgNum, Form Sender)
@@ -141,7 +111,7 @@ Function StartScene(Int OStimID, Actor[] Actors, Actor[] Dominants, Bool AllowBe
 		EndWhile
 	EndIf
 	If IsPlus()
-		StartPlus(SexLab, OStimID, Actors, victim, AllowBed, CenterOn, Registry)
+		FUOStimBridgePlus.StartScene(SexLab, OStimID, Actors, victim, AllowBed, CenterOn, Registry)
 		Return
 	EndIf
 	sslBaseAnimation[] anims
@@ -154,26 +124,6 @@ Function StartScene(Int OStimID, Actor[] Actors, Actor[] Dominants, Bool AllowBe
 	EndIf
 	Int tid = SexLab.StartSex(Actors, anims, victim, CenterOn, AllowBed, "")
 	BindStart(OStimID, tid)
-EndFunction
-
-Function StartPlus(SexLabFramework SexLab, Int OStimID, Actor[] Actors, Actor Victim, Bool AllowBed, ObjectReference CenterOn, String Registry) Global
-	Int furniturePreference = 0
-	If AllowBed
-		furniturePreference = 1
-	EndIf
-	SexLabThread thread
-	If Registry != "" && SexlabRegistry.SceneExists(Registry)
-		String[] scenes = new String[1]
-		scenes[0] = Registry
-		thread = SexLab.StartSceneEx(Actors, scenes, Victim, "", CenterOn, furniturePreference, "")
-	Else
-		thread = SexLab.StartScene(Actors, "", Victim, CenterOn, furniturePreference, "")
-	EndIf
-	If thread
-		BindStart(OStimID, thread.GetThreadID())
-	Else
-		BindStart(OStimID, -1)
-	EndIf
 EndFunction
 
 Function EndScene(Int Tid) Global
@@ -226,15 +176,7 @@ Function GoToScene(Int ThreadID, String SceneID) Global
 		Return
 	EndIf
 	If IsPlus()
-		SexLabThread plus = thread as SexLabThread
-		String target = SceneRegistry(SceneID)
-		If target != "" && plus.GetActiveScene() != target
-			plus.ResetScene(target)
-		EndIf
-		String stageID = StageIDOf(SceneID)
-		If stageID != ""
-			plus.SkipTo(stageID)
-		EndIf
+		FUOStimBridgePlus.GoToScene(thread, SceneID)
 		Return
 	EndIf
 	String registry = SceneRegistry(SceneID)
@@ -374,15 +316,3 @@ Int[] Function ThreadIDs() Global Native
 String Function ThreadScene(Int ThreadID) Global Native
 Actor[] Function ThreadActors(Int ThreadID) Global Native
 String[] Function SceneActionTypes(String Id) Global Native
-
-SexLabThread Function PlusThreadOf(Actor ActorRef) Global
-	SexLabFramework SexLab = SexLabUtil.GetAPI()
-	If !SexLab || !ActorRef
-		Return None
-	EndIf
-	Int tid = SexLab.FindActorController(ActorRef)
-	If tid < 0
-		Return None
-	EndIf
-	Return SexLab.GetThread(tid)
-EndFunction

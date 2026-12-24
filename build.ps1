@@ -1,3 +1,5 @@
+param([switch]$Diagnostic)
+
 $ErrorActionPreference = "Continue"
 
 $env:PATH = "C:\Program Files (x86)\Microsoft Visual Studio\Installer;D:\Development\tools;" + $env:PATH
@@ -14,7 +16,8 @@ $env:TEMP = $tmp
 $env:TMP = $tmp
 Set-Location $PSScriptRoot
 
-cmake --preset build-release-msvc
+$diag = if ($Diagnostic) { "ON" } else { "OFF" }
+cmake --preset build-release-msvc "-DOSTIM_ADAPTER_DIAGNOSTIC=$diag"
 if ($LASTEXITCODE -ne 0) { Write-Host "CONFIGURE FAILED ($LASTEXITCODE)"; exit $LASTEXITCODE }
 
 cmake --build --preset release-msvc -- -k 0
